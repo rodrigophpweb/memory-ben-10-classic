@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jogo da Memória – Ben 10 Classic</title>
+  <meta name="description" content="Jogo da memória tema Ben 10 Classic. Vire as cartas, combine os pares e faça a melhor pontuação." />
+</head>
+<body>
+  <header>
+    <a href="/" class="logo" aria-label="Ir para a página inicial">
+      <img src="assets/logo-ben10.svg" alt="" aria-hidden="true" />
+    </a>
+
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="/">Início</a></li>
+        <li><a href="/sobre">Sobre</a></li>
+        <li><a href="/contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-jogo">
+      <h1 id="titulo-jogo">Jogo da Memória – Ben 10 Classic</h1>
+      <p id="instrucoes">Use Enter ou Espaço para virar uma carta e encontre os pares.</p>
+      <select name="numberCards" id="numberCards">
+        <option value="4">04 cartas</option>
+        <option value="6">06 cartas</option>
+        <option value="8">08 cartas</option>
+        <option value="10">10 cartas</option>
+        <option value="12">12 cartas</option>
+      </select>
+
+      <!-- Tabuleiro: lista de cartas -->
+      <ul class="tabuleiro" role="list" aria-describedby="instrucoes">
+        <!-- Carta 1 -->
+        <li role="listitem">
+          <button class="carta" type="button" aria-pressed="false" aria-label="Virar carta">
+            <figure>
+              <!-- Verso (decorativo) -->
+              <svg class="carta__verso" viewBox="0 0 200 280" aria-hidden="true" focusable="false"></svg>
+
+              <!-- Frente (informativa) -->
+              <svg class="carta__frente" viewBox="0 0 200 280" role="img" aria-labelledby="t1 d1" hidden>
+                <title id="t1">Alien X</title>
+                <desc id="d1">Carta com ilustração do Alien X, personagem do Ben 10.</desc>
+              </svg>
+
+              <figcaption class="sr-only">Alien X</figcaption>
+            </figure>
+          </button>
+        </li>
+
+        <!-- Duplique os <li> para compor o grid e formar os pares -->
+        <li role="listitem">
+          <button class="carta" type="button" aria-pressed="false" aria-label="Virar carta">
+            <figure>
+              <svg class="carta__verso" viewBox="0 0 200 280" aria-hidden="true" focusable="false"></svg>
+              <svg class="carta__frente" viewBox="0 0 200 280" role="img" aria-labelledby="t2 d2" hidden>
+                <title id="t2">Chama</title>
+                <desc id="d2">Carta com ilustração do Chama, personagem do Ben 10.</desc>
+              </svg>
+              <figcaption class="sr-only">Chama</figcaption>
+            </figure>
+          </button>
+        </li>
+
+        <!-- ... repita até completar o tabuleiro -->
+      </ul>
+
+      <!-- Região de status para leitores de tela -->
+      <div id="status" aria-live="polite" aria-atomic="true" class="sr-only">
+        Selecione duas cartas para encontrar um par.
+      </div>
+      <progress value="0" max="100"></progress>
+    </section>
+
+    <aside aria-label="Publicidade">
+      <div class="ads" role="complementary"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <small>&copy; 2025 — Jogo da Memória Ben 10 Classic — Desenvolvido por Rodrigo Vieira Eufrásio da Silva</small>
+  </footer>
+</body>
+</html>
